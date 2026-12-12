@@ -46,10 +46,10 @@ def solve(data):
     except Exception:
         nums = list(map(int, data.split()))
     weights = nums[4::3]
-    packed = list(
+    edges = list(
         map(int.__or__, map(int.__lshift__, weights, repeat(17)), range(m))
     )
-    packed.sort()
+    edges.sort()
     us = nums[2::3]
     vs = nums[3::3]
     parent = list(range(n))
@@ -57,7 +57,7 @@ def solve(data):
     total = 0
     taken = 0
     need = n - 1
-    for edge in packed:
+    for edge in edges:
         i = edge & 131071
         ru = us[i]
         while parent[ru] != ru:
